@@ -62,7 +62,7 @@ Chaque service publie l'issue de sa dernière CI sur `main`.
 
 | Domaine | Outils |
 |---------|--------|
-| Bot | Node.js 22, discord.js 14, @discordjs/voice, Express 5, MongoDB (Mongoose 9) |
+| Bot | Node.js 26, discord.js 14, @discordjs/voice, Express 5, MongoDB (Mongoose 9) |
 | Interfaces | Vue 3, Vuetify 4, Vite 8, Nuxt 4, Pinia, ECharts |
 | Voix | Python 3.11, FastAPI, Pocket TTS, XTTS v2 |
 | Plugin | SDK Stream Deck d'Elgato |
