@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/jarvis-o3g3/.github/main/assets/jarvis.png" alt="Jarvis" width="120" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jarvis-o3g3/.github/main/assets/jarvis.png" />
+    <img src="https://raw.githubusercontent.com/jarvis-o3g3/.github/main/assets/jarvis-clair.png" alt="Jarvis" width="120" />
+  </picture>
 </p>
 
 <h1 align="center">Jarvis</h1>

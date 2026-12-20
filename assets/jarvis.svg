@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="164 164 696 696" role="img" aria-label="Jarvis">
+  <defs>
+    <!-- Le contour de la version claire devient du vide : chaque pièce se détache sur le fond -->
+    <mask id="decoupe" maskUnits="userSpaceOnUse" x="164" y="164" width="696" height="696">
+      <rect x="164" y="164" width="696" height="696" fill="#fff"/>
+      <g fill="none" stroke="#000" stroke-width="22" stroke-linejoin="round">
+        <path d="M265.5 477H255A45 45 0 0 0 210 522V572A45 45 0 0 0 255 617H265.5"/>
+        <path d="M757.5 477H769A45 45 0 0 1 814 522V572A45 45 0 0 1 769 617H757.5"/>
+        <path id="tete" d="M359.5 335.5H663.5A94 94 0 0 1 757.5 429.5V655.5A94 94 0 0 1 663.5 749.5H458L366 832V749.5H359.5A94 94 0 0 1 265.5 655.5V429.5A94 94 0 0 1 359.5 335.5Z"/>
+      </g>
+    </mask>
+  </defs>
+  <g fill="#FF8D63" mask="url(#decoupe)">
+    <path d="M265.5 477H255A45 45 0 0 0 210 522V572A45 45 0 0 0 255 617H265.5"/>
+    <path d="M757.5 477H769A45 45 0 0 1 814 522V572A45 45 0 0 1 769 617H757.5"/>
+    <use href="#tete"/>
+  </g>
+  <!-- L'antenne d'une pièce : sa boule, sa tige, et son embase posée au-dessus de la tête -->
+  <g fill="#FF8D63">
+    <circle cx="511.5" cy="217" r="33"/>
+    <rect x="500.5" y="236" width="22" height="70" rx="4"/>
+    <path d="M470 316C470 305 478 298 489 298H534C545 298 553 305 553 316V320H470Z"/>
+  </g>
+  <g fill="#10161C">
+    <path id="oeil" d="M355 499C355 469 375 448 399.5 448S444 469 444 499C444 504 440 506 435 504C424 498 412 495 399.5 495S375 498 364 504C359 506 355 504 355 499Z"/>
+    <use href="#oeil" x="224"/>
+  </g>
+  <g fill="#6FE0B8">
+    <rect x="367" y="600" width="22" height="43" rx="11"/>
+    <rect x="411.5" y="582" width="22" height="77" rx="11"/>
+    <rect x="455.5" y="567" width="22" height="108" rx="11"/>
+    <rect x="500.5" y="550" width="22" height="143" rx="11"/>
+    <rect x="545.5" y="567" width="22" height="108" rx="11"/>
+    <rect x="589.5" y="582" width="22" height="77" rx="11"/>
+    <rect x="633.5" y="600" width="22" height="43" rx="11"/>
+  </g>
+</svg>
