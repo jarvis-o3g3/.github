@@ -43,7 +43,7 @@ Jarvis est un **monorepo de sous-modules Git**, tout en **TypeScript** sauf le s
 | **Jarvis-Backoffice** | Administration, connexion par Authentik |
 | **Jarvis-Site** | Site des membres du serveur, connexion par Discord |
 | **Jarvis-TTS** | Synthèse vocale aux voix clonées, sur processeur |
-| **Jarvis-BuddyCum** | Plugin Stream Deck de la soundboard |
+| **Jarvis-Deck** | Jarvis Deck, le plugin Stream Deck des membres |
 
 ---
 
@@ -57,7 +57,7 @@ Chaque service publie l'issue de sa dernière CI sur `main`.
 | **Jarvis-Backoffice** | ![production](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjarvis-o3g3%2F.github%2Fmain%2Fbadges%2Fjarvis-backoffice.json) |
 | **Jarvis-Site** | ![production](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjarvis-o3g3%2F.github%2Fmain%2Fbadges%2Fjarvis-site.json) |
 | **Jarvis-TTS** | ![production](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjarvis-o3g3%2F.github%2Fmain%2Fbadges%2Fjarvis-tts.json) |
-| **Jarvis-BuddyCum** | ![CI](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjarvis-o3g3%2F.github%2Fmain%2Fbadges%2Fjarvis-buddycum.json) |
+| **Jarvis-Deck** | ![production](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjarvis-o3g3%2F.github%2Fmain%2Fbadges%2Fjarvis-deck.json) |
 
 ---
 
