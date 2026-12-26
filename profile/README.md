@@ -1,73 +1,54 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jarvis-o3g3/.github/main/assets/jarvis.png" />
-    <img src="https://raw.githubusercontent.com/jarvis-o3g3/.github/main/assets/jarvis-clair.png" alt="Jarvis" width="120" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/jarvis-o3g3/.github/main/assets/bannieres/jarvis-sombre.png">
+    <img alt="Jarvis, le bot Discord du serveur O3G3" src="https://raw.githubusercontent.com/jarvis-o3g3/.github/main/assets/bannieres/jarvis-clair.png" width="100%">
   </picture>
 </p>
 
-<h1 align="center">Jarvis</h1>
-
 <p align="center">
-  <strong>Le bot Discord du serveur O3G3</strong><br/>
-  La musique du vocal, les meilleures répliques des copains à rejouer d'une touche, une voix qui imite la vôtre, et vos parties de League of Legends racontées en direct.
+  <strong>La musique du vocal, des vidéos à regarder ensemble, les meilleures répliques des copains à rejouer d'une touche, une voix qui imite la vôtre, et vos parties de League of Legends racontées en direct.</strong>
 </p>
 
 <p align="center">
-  <a href="https://o3g3.codecrafted.fr">Site des membres</a>
+  <a href="https://o3g3.codecrafted.fr"><img alt="Ouvrir le site des membres" src="https://img.shields.io/badge/Ouvrir_le_site_des_membres-FF8D63?style=for-the-badge"></a>
 </p>
 
----
+Jarvis vit dans le salon vocal d'un serveur Discord entre amis. On lui parle, on le pilote depuis Discord, un site ou un Stream Deck, et tout le monde voit la même chose au même moment.
 
-## Le projet
+## Ce qu'il sait faire
 
-Jarvis vit dans le salon vocal d'un serveur Discord entre amis. Il joue la musique, enregistre et rejoue les moments marquants, parle avec la voix de chacun, et suit les parties de League of Legends du groupe.
+| Musique | Cinéma |
+| :---: | :---: |
+| ![Le morceau en cours, la file d'attente et les playlists](https://raw.githubusercontent.com/jarvis-o3g3/.github/main/assets/captures/musique.webp) | ![Une vidéo regardée ensemble, avec le chat à côté](https://raw.githubusercontent.com/jarvis-o3g3/.github/main/assets/captures/cinema.webp) |
+| Le catalogue Deezer, des playlists à plusieurs et une file d'attente commune | Une vidéo au même endroit pour tous, avec un chat et sans les passages sponsorisés |
+| **Soundboard** | **Voix** |
+| ![Les membres du salon à enregistrer, et les samples à rejouer](https://raw.githubusercontent.com/jarvis-o3g3/.github/main/assets/captures/soundboard.webp) | ![Un texte à faire dire, avec le choix de la voix](https://raw.githubusercontent.com/jarvis-o3g3/.github/main/assets/captures/tts.webp) |
+| Rattraper les dix dernières secondes d'un ami, les couper, les ranger, les rejouer | Faire dire un texte à Jarvis, avec sa voix ou celle d'un membre qui a créé la sienne |
 
-### Fonctionnalités
+<sub>Captures faites avec des données de démonstration.</sub>
 
-- **Musique** — Catalogue Deezer, playlists, file d'attente commune, lecteur dans la discussion du salon vocal
-- **Soundboard** — Enregistrer la voix d'un ami en maintenant un bouton, rattraper ses dix dernières secondes d'un appui bref, couper, nommer et rejouer les samples, depuis un Stream Deck ou le site
-- **Voix de Jarvis** — Synthèse vocale qui reprend la voix des membres, chacun enregistrant la sienne en lisant quelques phrases au micro
-- **Commandes vocales** — Mot d'activation et commandes parlées dans le salon
-- **League of Legends** — Comptes Riot reliés, parties d'ARAM du chaos retrouvées sans l'historique de Riot, classement des défis ARAM entre amis, annonces de fin de partie
-- **Administration** — Back-office : régie, samples, voix, joueurs, auto-modération, réglages du serveur, comptes, journal, statistiques
+- **Assistant vocal** : « Jarvis, mets du Daft Punk », « Jarvis, qui a gagné hier soir ? ». Il comprend, agit et répond à voix haute.
+- **League of Legends** : parties retrouvées et annoncées, défis ARAM comparés entre amis, palmarès de la soirée.
+- **Stream Deck** : tout cela au bout des doigts, dans un profil qui se met à jour seul.
+- **Administration** : régie, auto-modération, rôles et permissions, journal et statistiques.
 
----
+## Comment c'est fait
 
-## Architecture
+```mermaid
+flowchart LR
+    site["<b>Site des membres</b>"] --> bot
+    admin["<b>Back-office</b>"] --> bot
+    deck["<b>Stream Deck</b>"] --> bot
+    bot["<b>Bot</b><br/>il décide de tout"] <--> discord(["Discord"])
+    bot --> tts["<b>Service vocal</b>"]
+```
 
-Jarvis est un **monorepo de sous-modules Git**, tout en **TypeScript** sauf le service vocal, en Python.
+| Service | Rôle | Outils | Production |
+| --- | --- | --- | :---: |
+| **Jarvis-Bot** | Le bot Discord, et l'API de tous les autres | Node.js 26, discord.js 14, Express 5, MongoDB, Claude | ![production](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjarvis-o3g3%2F.github%2Fmain%2Fbadges%2Fjarvis-bot.json) |
+| **Jarvis-Site** | Le site des membres, connexion par Discord | Nuxt 4, Vuetify 4, Pinia | ![production](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjarvis-o3g3%2F.github%2Fmain%2Fbadges%2Fjarvis-site.json) |
+| **Jarvis-Backoffice** | L'administration, connexion par Authentik | Vue 3, Vuetify 4, Vite 8, ECharts | ![production](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjarvis-o3g3%2F.github%2Fmain%2Fbadges%2Fjarvis-backoffice.json) |
+| **Jarvis-TTS** | Les voix clonées, sur processeur, et l'écoute de « Jarvis » | Python 3.11, FastAPI, Pocket TTS | ![production](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjarvis-o3g3%2F.github%2Fmain%2Fbadges%2Fjarvis-tts.json) |
+| **Jarvis-Deck** | Le plugin Stream Deck des membres | SDK Stream Deck, TypeScript | ![production](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjarvis-o3g3%2F.github%2Fmain%2Fbadges%2Fjarvis-deck.json) |
 
-| Service | Rôle |
-|---------|------|
-| **Jarvis-Bot** | Le bot Discord, et l'API du back-office et du site des membres |
-| **Jarvis-Backoffice** | Administration, connexion par Authentik |
-| **Jarvis-Site** | Site des membres du serveur, connexion par Discord |
-| **Jarvis-TTS** | Synthèse vocale aux voix clonées, sur processeur |
-| **Jarvis-Deck** | Jarvis Deck, le plugin Stream Deck des membres |
-
----
-
-## Santé du projet
-
-Chaque service publie l'issue de sa dernière CI sur `main`.
-
-| Service | CI |
-|---------|:---:|
-| **Jarvis-Bot** | ![production](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjarvis-o3g3%2F.github%2Fmain%2Fbadges%2Fjarvis-bot.json) |
-| **Jarvis-Backoffice** | ![production](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjarvis-o3g3%2F.github%2Fmain%2Fbadges%2Fjarvis-backoffice.json) |
-| **Jarvis-Site** | ![production](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjarvis-o3g3%2F.github%2Fmain%2Fbadges%2Fjarvis-site.json) |
-| **Jarvis-TTS** | ![production](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjarvis-o3g3%2F.github%2Fmain%2Fbadges%2Fjarvis-tts.json) |
-| **Jarvis-Deck** | ![production](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjarvis-o3g3%2F.github%2Fmain%2Fbadges%2Fjarvis-deck.json) |
-
----
-
-## Stack technique
-
-| Domaine | Outils |
-|---------|--------|
-| Bot | Node.js 26, discord.js 14, @discordjs/voice, Express 5, MongoDB (Mongoose 9) |
-| Interfaces | Vue 3, Vuetify 4, Vite 8, Nuxt 4, Pinia, ECharts |
-| Voix | Python 3.11, FastAPI, Pocket TTS, XTTS v2 |
-| Plugin | SDK Stream Deck d'Elgato |
-| Hébergement | Docker Swarm, Traefik, Cloudflare |
-| Qualité | Vitest, ESLint, SonarQube, GitHub Actions sur runners auto-hébergés |
+L'ensemble tourne avec Docker Swarm, derrière Traefik et Cloudflare. Chaque push est vérifié par GitHub Actions et SonarQube. Les dépôts sont privés.
